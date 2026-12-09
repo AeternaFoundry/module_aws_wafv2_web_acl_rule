@@ -42285,6 +42285,10 @@ Optional:
             - text_transformation (optional, block):
                 - priority (required)
                 - type (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - visibility_config (block):
         - cloudwatch_metrics_enabled (required)
         - metric_name (required)
@@ -105597,6 +105601,11 @@ EOT
         })))
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
     visibility_config = optional(list(object({
       cloudwatch_metrics_enabled = bool
       metric_name                = string
